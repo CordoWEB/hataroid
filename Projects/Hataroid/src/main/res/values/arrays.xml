@@ -16,8 +16,8 @@
 		<string-array name="pref_system_machinetype_entries">
 			<item >ST</item>
 			<item >STE</item>
-			<item >TT (Not Available)</item>
-			<item >Falcon (Not Available)</item>
+			<item >TT (experimental)</item>
+			<item >Falcon (experimental)</item>
 		</string-array>
 		<string-array name="pref_system_machinetype_values">
 			<item >ST</item>
@@ -106,7 +106,7 @@
 		<string-array name="pref_display_monitortype_entries">
 			<item >Mono</item>
 			<item >RGB</item>
-			<item >VGA (Not Available)</item>
+			<item >VGA (Falcon)</item>
 			<item >TV</item>
 		</string-array>
 		<string-array name="pref_display_monitortype_values">

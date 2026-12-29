@@ -28,7 +28,7 @@
 <resources>
 
     <!-- Simple strings. -->
-    <string name="Hataroid_activity">Hataroid</string>
+    <string name="Hataroid_activity">Hataroid Falcon</string>
     <string name="Settings">Settings</string>
     <string name="Reset">Reset</string>
     <string name="Pause">Pause</string>
@@ -108,6 +108,11 @@
     <string name="tosimage">TOS image (ST)</string>
     <string name="tosimage_ste">TOS image (STE)</string>
     <string name="tosimage_falcon">TOS image (Falcon)</string>
+    <string name="tosimage_tt">TOS image (TT)</string>
+	<string name="select_tttosimage">SELECT TT TOS ROM</string>
+	<string name="select_falcontosimage">SELECT FALCON TOS ROM</string>
+	<string name="cycleexactcpu">Cycle exact CPU</string>
+	<string name="cycleexactcpu_summary">More accurate 68000/68030 timings and caches, but slower</string>
 	<string name="emutos">Use built-in Emu-TOS</string>
 	<string name="emutos_summary">Use the open-source Atari OS replacement</string>
     <string name="compatiblecpu">Slower but more compatible CPU</string>
@@ -192,7 +197,7 @@
     <string name="input_keyboard_region">ST Keyboard Region</string>
     <string name="mouseemutype">Mouse Button Emulation Type</string>
     <string name="mousespeed">Mouse Emulation Speed</string>
-    <string name="AppDescription">Atari ST Emulator</string>
+    <string name="AppDescription">Atari ST/STE/TT/Falcon Emulator</string>
     <string name="title_activity_help">About Hataroid</string>
     <string name="select">Select</string>
     <string name="newfolder">New Folder</string>

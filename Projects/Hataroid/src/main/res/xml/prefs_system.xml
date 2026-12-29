@@ -19,7 +19,7 @@
 						android:persistent="true"
 						android:entries="@array/pref_system_machinetype_entries"
 						android:entryValues="@array/pref_system_machinetype_values" android:dialogTitle="@string/machinetype" android:title="@string/machinetype"
-						android:defaultValue="ST" />
+						android:defaultValue="Falcon" />
 		<ListPreference android:key="pref_system_cpuclock"
 						android:persistent="true"
 						android:entries="@array/pref_system_cpuclock_entries"
@@ -29,7 +29,7 @@
 						android:persistent="true"
 						android:entries="@array/pref_system_memory_entries"
 						android:entryValues="@array/pref_system_memory_values" android:dialogTitle="@string/memory" android:title="@string/memory"
-						android:defaultValue="1" />
+						android:defaultValue="4" />
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/pref_system_rom_category"
@@ -40,7 +40,7 @@
 			android:title="@string/emutos"
 			android:summaryOn="@string/emutos_summary"
 			android:summaryOff="@string/emutos_summary"
-			android:defaultValue="false" />
+			android:defaultValue="true" />
 		<Preference
 			android:persistent="true"
 			android:key="pref_system_tos"
@@ -53,7 +53,11 @@
 			android:defaultValue="/sdcard/hataroid/tos_ste.img" />
 		<Preference
 			android:persistent="true"
-			android:enabled="false"
+			android:key="pref_system_tos_tt"
+			android:title="@string/tosimage_tt"
+			android:defaultValue="/sdcard/hataroid/tos_tt.img" />
+		<Preference
+			android:persistent="true"
 			android:key="pref_system_tos_falcon"
 			android:title="@string/tosimage_falcon"
 			android:defaultValue="/sdcard/hataroid/tos_falcon.img" />
@@ -67,6 +71,13 @@
 			android:title="@string/compatiblecpu"
 			android:summaryOn="@string/compatiblecpu_summary"
 			android:summaryOff="@string/compatiblecpu_summary"
+			android:defaultValue="true" />
+		<CheckBoxPreference
+			android:persistent="true"
+			android:key="pref_system_cycleexactcpu"
+			android:title="@string/cycleexactcpu"
+			android:summaryOn="@string/cycleexactcpu_summary"
+			android:summaryOff="@string/cycleexactcpu_summary"
 			android:defaultValue="true" />
 		<CheckBoxPreference
 			android:persistent="true"

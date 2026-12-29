@@ -1,3 +1,12 @@
+1.900 Falcon (experimental)
+- TT and Falcon emulation, in a separate app that can be installed next to the ST/STE one
+- WinUAE CPU core (68030, 68882 FPU) and DSP 56001 emulation enabled
+- Settings: TT/Falcon TOS images, cycle exact CPU, VGA monitor
+- Built-in EmuTOS works on all machines
+- Fixed Videl rendering (low resolutions with borders) and out of bounds accesses
+- Refusing the reset after changing the machine no longer leaves it half changed
+- Save states are not compatible with the ST/STE version
+
 1.860 (64-bit port)
 - arm64-v8a and x86_64 support (armeabi-v7a kept, x86 32-bit dropped)
 - 16 KB memory page support (Android 15+)

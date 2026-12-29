@@ -4115,6 +4115,11 @@ static int do_specialties (int cycles)
 		DebugCpu_Check();
 #endif
 
+	if (regs.spcflags & SPCFLAG_FRAME_END) {
+		unset_special(SPCFLAG_FRAME_END);
+		return 1;			/* Hataroid: give back control after each frame */
+	}
+
 	if (regs.spcflags & SPCFLAG_BRK) {
 		unset_special(SPCFLAG_BRK);
 #ifdef DEBUGGER
@@ -4242,7 +4247,6 @@ static void m68k_run_1 (void)
 {
 	struct regstruct *r = &regs;
 	bool exit = false;
-printf ( "run_1\n" );
 
 	while (!exit) {
 		TRY (prb) {
@@ -4342,7 +4346,6 @@ static void m68k_run_1_ce (void)
 	struct regstruct *r = &regs;
 	bool first = true;
 	bool exit = false;
-printf ( "run_1_ce\n" );
 
 	while (!exit) {
 		TRY (prb) {
@@ -4612,7 +4615,6 @@ typedef void compiled_handler (void);
 
 static void m68k_run_jit (void)
 {
-printf ( "run_jit\n" );
 	for (;;) {
 #ifdef WINUAE_FOR_HATARI
 		//m68k_dumpstate_file(stderr, NULL);
@@ -4695,7 +4697,9 @@ void cpu_halt (int id)
 	}
 
 #else
-	Dialog_HaltDlg();
+	char text[128];
+	snprintf(text, sizeof(text), "The emulated CPU has halted (double bus error, PC=$%x).", (unsigned int)m68k_getpc());
+	Dialog_HaltDlg(text);
 #endif
 }
 
@@ -4706,7 +4710,6 @@ static void m68k_run_mmu060 (void)
 {
 	struct flag_struct f;
 	int halt = 0;
-printf ( "run_mmu060\n" );
 
 	while (!halt) {
 		TRY (prb) {
@@ -4766,7 +4769,6 @@ static void m68k_run_mmu040 (void)
 {
 	struct flag_struct f;
 	int halt = 0;
-printf ( "run_mmu040\n" );
 
 	while (!halt) {
 		TRY (prb) {
@@ -4860,7 +4862,6 @@ static void m68k_run_mmu030 (void)
 {
 	struct flag_struct f;
 	int halt = 0;
-printf ( "run_mmu030\n" );
 
 	mmu030_opcode_stageb = -1;
 	mmu030_fake_prefetch = -1;
@@ -5002,7 +5003,6 @@ static void m68k_run_3ce (void)
 {
 	struct regstruct *r = &regs;
 	bool exit = false;
-printf ( "run_3ce\n" );
 
 	while (!exit) {
 		TRY(prb) {
@@ -5075,7 +5075,6 @@ static void m68k_run_3p(void)
 	struct regstruct *r = &regs;
 	bool exit = false;
 	int cycles;
-printf ( "run_3p\n" );
 
 	while (!exit)  {
 		TRY(prb) {
@@ -5152,7 +5151,6 @@ static void m68k_run_2ce (void)
 	struct regstruct *r = &regs;
 	bool exit = false;
 	bool first = true;
-printf ( "run_2ce\n" );
 
 	while (!exit) {
 		TRY(prb) {
@@ -5340,7 +5338,6 @@ static void m68k_run_2p (void)
 {
 	struct regstruct *r = &regs;
 	bool exit = false;
-printf ( "run_2p\n" );
 
 	while (!exit) {
 		TRY(prb) {
@@ -5426,7 +5423,6 @@ static void m68k_run_2 (void)
 //	static int done;
 	struct regstruct *r = &regs;
 	bool exit = false;
-printf ( "run_2\n" );
 
 	while (!exit) {
 		TRY(prb) {
@@ -5497,7 +5493,6 @@ printf ( "run_2\n" );
 /* fake MMU 68k  */
 static void m68k_run_mmu (void)
 {
-printf ( "run_mmu\n" );
 	for (;;) {
 #ifdef WINUAE_FOR_HATARI
 		//m68k_dumpstate_file(stderr, NULL);
@@ -5545,6 +5540,29 @@ bool is_hardreset(void)
 bool is_keyboardreset(void)
 {
 	return  cpu_keyboardreset;
+}
+
+typedef void (*m68k_run_func)(void);
+
+static m68k_run_func select_run_func (void)
+{
+	return currprefs.cpu_cycle_exact && currprefs.cpu_model <= 68010 ? m68k_run_1_ce :
+		currprefs.cpu_compatible && currprefs.cpu_model <= 68010 ? m68k_run_1 :
+#ifdef JIT
+		currprefs.cpu_model >= 68020 && currprefs.cachesize ? m68k_run_jit :
+#endif
+		currprefs.cpu_model == 68030 && currprefs.mmu_model ? m68k_run_mmu030 :
+		currprefs.cpu_model == 68040 && currprefs.mmu_model ? m68k_run_mmu040 :
+		currprefs.cpu_model == 68060 && currprefs.mmu_model ? m68k_run_mmu060 :
+
+		currprefs.cpu_model >= 68040 && currprefs.cpu_cycle_exact ? m68k_run_3ce :
+		currprefs.cpu_model >= 68020 && currprefs.cpu_cycle_exact ? m68k_run_2ce :
+
+		currprefs.cpu_model <= 68020 && currprefs.cpu_compatible ? m68k_run_2p :
+		currprefs.cpu_model == 68030 && currprefs.cpu_compatible ? m68k_run_2p :
+		currprefs.cpu_model >= 68040 && currprefs.cpu_compatible ? m68k_run_3p :
+
+		m68k_run_2;
 }
 
 void m68k_go (int may_quit)
@@ -5691,7 +5709,6 @@ void m68k_go (int may_quit)
 		/* so we just need to set PC here */
 		if (regs.spcflags & SPCFLAG_MODE_CHANGE) {
 			if (cpu_prefs_changed_flag & 1) {
-printf ( "cpu change %d\n" , cpu_prefs_changed_flag );
 				uaecptr pc = m68k_getpc();
 				m68k_setpc_normal(pc);
 				fill_prefetch();
@@ -5724,34 +5741,48 @@ printf ( "cpu change %d\n" , cpu_prefs_changed_flag );
 			run_func = m68k_run_mmu;
 		} else {
 #endif
-			run_func = currprefs.cpu_cycle_exact && currprefs.cpu_model <= 68010 ? m68k_run_1_ce :
-				currprefs.cpu_compatible && currprefs.cpu_model <= 68010 ? m68k_run_1 :
-#ifdef JIT
-				currprefs.cpu_model >= 68020 && currprefs.cachesize ? m68k_run_jit :
-#endif
-				currprefs.cpu_model == 68030 && currprefs.mmu_model ? m68k_run_mmu030 :
-				currprefs.cpu_model == 68040 && currprefs.mmu_model ? m68k_run_mmu040 :
-				currprefs.cpu_model == 68060 && currprefs.mmu_model ? m68k_run_mmu060 :
-
-				currprefs.cpu_model >= 68040 && currprefs.cpu_cycle_exact ? m68k_run_3ce :
-				currprefs.cpu_model >= 68020 && currprefs.cpu_cycle_exact ? m68k_run_2ce :
-
-				currprefs.cpu_model <= 68020 && currprefs.cpu_compatible ? m68k_run_2p :
-				currprefs.cpu_model == 68030 && currprefs.cpu_compatible ? m68k_run_2p :
-				currprefs.cpu_model >= 68040 && currprefs.cpu_compatible ? m68k_run_3p :
-
-				m68k_run_2;
+			run_func = select_run_func ();
 #if 0
 		}
 #endif
 		run_func();
-printf ( "exit m68k_run\n" );
 	}
 #ifndef WINUAE_FOR_HATARI
 	protect_roms (false);
 #endif
 	in_m68k_go--;
 }
+
+/* Hataroid: run the CPU until the end of the current video frame.
+ * Same as one iteration of the loop in m68k_go() */
+void m68k_go_frame (void)
+{
+	static bool first = true;
+
+	if (first) {
+		first = false;
+		update_68k_cycles ();
+		set_cpu_tracer (false);
+		cpu_prefs_changed_flag = 0;
+	}
+
+	cputrace.state = -1;
+
+	if (regs.spcflags & SPCFLAG_MODE_CHANGE) {
+		if (cpu_prefs_changed_flag & 1) {
+			uaecptr pc = m68k_getpc();
+			m68k_setpc_normal(pc);
+			fill_prefetch();
+		}
+		cpu_prefs_changed_flag = 0;
+	}
+
+	set_x_funcs();
+	unset_special(SPCFLAG_MODE_CHANGE | SPCFLAG_FRAME_END);
+
+	select_run_func ()();
+}
+
 
 #if 0
 static void m68k_verify (uaecptr addr, uaecptr *nextpc)
@@ -6605,7 +6636,6 @@ uae_u8 *restore_cpu (uae_u8 *src)
 	regs.usp = restore_u32 ();
 	regs.isp = restore_u32 ();
 	regs.sr = restore_u16 ();
-printf ( "restore %x %x %x\n" , regs.usp , regs.isp , regs.sr );
 	l = restore_u32 ();
 	if (l & CPUMODE_HALT) {
 		regs.stopped = 1;
@@ -6744,7 +6774,6 @@ void restore_cpu_finish (void)
 	m68k_setpc_normal (regs.pc);
 	doint ();
 	fill_prefetch_quick ();
-printf ( "SR %x %x %x %x\n" , regs.sr , regs.isp , regs.usp , regs.regs[15] );
 #ifndef WINUAE_FOR_HATARI
 	set_cycles (start_cycles);
 	events_schedule ();

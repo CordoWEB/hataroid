@@ -33,7 +33,9 @@ LOCAL_LDLIBS    := -lOpenSLES -llog -lGLESv2 -lz
 LOCAL_CFLAGS		+= $(MY_LOCAL_CFLAGS)
 LOCAL_ARM_MODE		:= $(MY_LOCAL_ARM_MODE)
 
-LOCAL_STATIC_LIBRARIES := libhatari libSDL libfluidsynth libglib
+LOCAL_STATIC_LIBRARIES := libhatari libuaecpu libSDL libfluidsynth libglib
+# libhatari and libuaecpu depend on each other
+LOCAL_GROUP_STATIC_LIBRARIES := true
 # libmt32emu
 #LOCAL_STATIC_LIBRARIES += libandroid-ndk-profiler
 

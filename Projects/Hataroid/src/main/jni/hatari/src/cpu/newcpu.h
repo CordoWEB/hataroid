@@ -39,6 +39,7 @@
 #define SPCFLAG_EXEC 0x400
 #define SPCFLAG_MODE_CHANGE 0x800
 #define SPCFLAG_DSP 0x1000
+#define SPCFLAG_FRAME_END 0x2000	/* Hataroid: leave the run loop, one video frame was emulated */
 
 
 #ifdef WITH_SOFTFLOAT
@@ -584,6 +585,7 @@ extern bool m68k_mull (uae_u32, uae_u32, uae_u16);
 extern void init_m68k (void);
 extern void init_m68k_full (void);
 extern void m68k_go (int);
+extern void m68k_go_frame (void);
 extern void m68k_dumpstate (uaecptr *);
 extern void m68k_dumpstate_2 (uaecptr, uaecptr *);
 extern void m68k_dumpstate_file (FILE *f, uaecptr *);

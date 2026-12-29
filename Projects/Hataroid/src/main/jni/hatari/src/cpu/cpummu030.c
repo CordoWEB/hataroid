@@ -36,7 +36,7 @@
 
 
 #include "options_cpu.h"
-#include "memory.h"
+#include "cpuMemory.h"
 #include "newcpu.h"
 #include "cpummu030.h"
 

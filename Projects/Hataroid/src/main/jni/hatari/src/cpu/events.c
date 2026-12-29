@@ -15,7 +15,7 @@
 
 #include "options_cpu.h"
 #include "events.h"
-#include "memory.h"
+#include "cpuMemory.h"
 #include "newcpu.h"
 //#include "uae/ppc.h"
 

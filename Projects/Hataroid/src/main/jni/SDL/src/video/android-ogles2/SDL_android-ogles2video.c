@@ -256,7 +256,8 @@ SDL_Surface *_setAndroidVideoMode(_THIS, SDL_Surface *current, int width, int he
 	this->hidden->texh = 0;
 //	SDL_UnlockMutex(g_videoTex_mutex);
 
-    this->hidden->buffer = SDL_malloc(width * height * (bpp / 8));
+	/* one spare line: Hatari's Videl rendering rounds line widths up to 16 pixels */
+    this->hidden->buffer = SDL_malloc(width * (height + 1) * (bpp / 8) + 64);
 	if ( ! this->hidden->buffer ) {
 		SDL_SetError("Couldn't allocate buffer for requested mode");
 		return(NULL);

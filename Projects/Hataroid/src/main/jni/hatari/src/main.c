@@ -315,6 +315,11 @@ void Main_WaitOnVbl(void)
 	Sint64 nDelay;
 
 	nVBLCount++;
+#if ENABLE_WINUAE_CPU
+	/* Leave the CPU loop so that the frame can be displayed, unless it is skipped */
+	if (nVBLs % (nFrameSkips+1) == 0)
+		M68000_SetSpecial(SPCFLAG_FRAME_END);
+#endif
 	if (nRunVBLs &&	nVBLCount >= nRunVBLs)
 	{
 		/* show VBLs/s */

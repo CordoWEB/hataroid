@@ -10,7 +10,7 @@
 	<Preference android:title="@string/input" >
 		<intent
 			android:title="@string/input"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefinput" />
 	</Preference>
@@ -18,7 +18,7 @@
 	<Preference android:title="@string/system" >
 		<intent
 			android:title="@string/system"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefsystem" />
 	</Preference>
@@ -26,7 +26,7 @@
 	<Preference android:title="@string/display" >
 		<intent
 			android:title="@string/display"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefdisplay" />
 	</Preference>
@@ -34,7 +34,7 @@
 	<Preference android:title="@string/sound" >
 		<intent
 			android:title="@string/sound"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefsound" />
 	</Preference>
@@ -42,7 +42,7 @@
 	<Preference android:title="@string/storage" >
 		<intent
 			android:title="@string/storage"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefstorage" />
 	</Preference>
@@ -50,7 +50,7 @@
 	<Preference android:title="@string/midi" >
 		<intent
 			android:title="@string/midi"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefmidi" />
 	</Preference>
@@ -58,7 +58,7 @@
 	<Preference android:title="@string/device" >
 		<intent
 			android:title="@string/device"
-			android:targetPackage="com.RetroSoft.Hataroid"
+			android:targetPackage="com.RetroSoft.HataroidFalcon"
 			android:targetClass="com.RetroSoft.Hataroid.Preferences.Settings"
 			android:action="com.RetroSoft.Hataroid.action.prefdevice" />
 	</Preference>

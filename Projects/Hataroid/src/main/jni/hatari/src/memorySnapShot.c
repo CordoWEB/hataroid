@@ -58,7 +58,7 @@ const char MemorySnapShot_fileid[] = "Hatari memorySnapShot.c : " __DATE__ " " _
 #include "cart.h"
 
 #define HATAROID_SAVE_ID        "HTSAV"
-#define HATAROID_VERSION        " 1.850 "
+#define HATAROID_VERSION        " 1.900 "
 #define HATAROID_LEGACY_VERSION " 1.609 "
 #define SAVE_VERSION_INT        1903
 
@@ -280,6 +280,12 @@ static bool MemorySnapShot_OpenFile(const char *pszFileName, bool bSave)
         if (gSaveVersion >= 1900)
         {
             MemorySnapShot_Store(&CpuCore, sizeof(CpuCore));
+        }
+        else
+        {
+            CpuCore = 0;	/* older versions only had the old UAE core */
+        }
+        {
             if (CpuCore != CORE_VERSION)
             {
                 Log_AlertDlg(LOG_ERROR,

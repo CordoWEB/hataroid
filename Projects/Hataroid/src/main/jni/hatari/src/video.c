@@ -524,7 +524,7 @@ typedef struct
 	SHIFTER_POS	Scroll8264Pos;		/* position of latest write to $ff8264 */
 	SHIFTER_POS	Scroll8265Pos;		/* position of latest write to $ff8265 */
 
-	SHIFTER_LINE	ShifterLines[ MAX_SCANLINES_PER_FRAME ];
+	SHIFTER_LINE	ShifterLines[ MAX_SCANLINES_PER_FRAME+2 ];	/* nHBL and nHBL+1 can go past the last line between the last HBL and the VBL */
 } SHIFTER_FRAME;
 
 
@@ -2736,7 +2736,7 @@ static void Video_InitShifterLines ( void )
 {
 	int	i;
 
-	for ( i=0 ; i<MAX_SCANLINES_PER_FRAME ; i++ )
+	for ( i=0 ; i<MAX_SCANLINES_PER_FRAME+2 ; i++ )
 	{
 		ShifterFrame.ShifterLines[i].BorderMask = 0;
 		ShifterFrame.ShifterLines[i].DisplayPixelShift = 0;

@@ -989,6 +989,61 @@ bool _optionValTOSSTE(const OptionSetting *setting, char *dstBuf, int dstBufLen)
 	return false;
 }
 
+bool _optionValTOSTT(const OptionSetting *setting, char *dstBuf, int dstBufLen)
+{
+	if (ConfigureParams.System.nMachineType == MACHINE_TT) { strncpy(dstBuf, ConfigureParams.Rom.szTosImageFileName, dstBufLen); return true; }
+	return false;
+}
+bool _optionValTOSFalcon(const OptionSetting *setting, char *dstBuf, int dstBufLen)
+{
+	if (ConfigureParams.System.nMachineType == MACHINE_FALCON) { strncpy(dstBuf, ConfigureParams.Rom.szTosImageFileName, dstBufLen); return true; }
+	return false;
+}
+
+static bool _isTTOrFalcon()
+{
+	return ConfigureParams.System.nMachineType == MACHINE_TT || ConfigureParams.System.nMachineType == MACHINE_FALCON;
+}
+
+/* Hardware that comes with the selected machine. Called once all the options were read,
+ * because they are not received in any particular order */
+static void _applyMachineHardware()
+{
+	ConfigureParams.System.bAddressSpace24 = true;
+	ConfigureParams.System.bMMU = false;
+	ConfigureParams.System.bCompatibleFPU = true;
+	ConfigureParams.Memory.nTTRamSize = 0;
+	ConfigureParams.System.nDSPType = DSP_TYPE_NONE;
+
+	if (_isTTOrFalcon())
+	{
+		bool falcon = (ConfigureParams.System.nMachineType == MACHINE_FALCON);
+		ConfigureParams.System.nCpuLevel = 3;				// 68030
+		ConfigureParams.System.nCpuFreq = falcon ? 16 : 32;
+		ConfigureParams.System.n_FPUType = FPU_68882;
+		ConfigureParams.System.nDSPType = falcon ? DSP_TYPE_EMU : DSP_TYPE_NONE;
+		if (ConfigureParams.Memory.nMemorySize < 4)
+		{
+			ConfigureParams.Memory.nMemorySize = 4;
+		}
+	}
+	else
+	{
+		ConfigureParams.System.n_FPUType = (ConfigureParams.System.nCpuLevel == 3) ? FPU_68882
+											: (ConfigureParams.System.nCpuLevel == 4) ? FPU_CPU : FPU_NONE;
+	}
+}
+
+bool _optionValCycleExactCPU(const OptionSetting *setting, char *dstBuf, int dstBufLen)
+{
+	strncpy(dstBuf, ConfigureParams.System.bCycleExactCpu?"true":"false", dstBufLen);
+	return true;
+}
+void _optionSetCycleExactCPU(const OptionSetting *setting, const char *val, EmuCommandSetOptions_Data *data)
+{
+	ConfigureParams.System.bCycleExactCpu = _getBoolVal(val);
+}
+
 void _optionSetMachineType(const OptionSetting *setting, const char *val, EmuCommandSetOptions_Data *data)
 {
 	const char *tospref = NULL;
@@ -1001,6 +1056,16 @@ void _optionSetMachineType(const OptionSetting *setting, const char *val, EmuCom
 	{
 		ConfigureParams.System.nMachineType = MACHINE_STE;
 		tospref = "pref_system_tos_ste";
+	}
+	if (strcmp(val, "TT") == 0)
+	{
+		ConfigureParams.System.nMachineType = MACHINE_TT;
+		tospref = "pref_system_tos_tt";
+	}
+	if (strcmp(val, "Falcon") == 0)
+	{
+		ConfigureParams.System.nMachineType = MACHINE_FALCON;
+		tospref = "pref_system_tos_falcon";
 	}
 
 	if (tospref != NULL)
@@ -1320,6 +1385,7 @@ void _optionMemorySize(const OptionSetting *setting, const char *val, EmuCommand
 
 bool _optionValCPUType(const OptionSetting *setting, char *dstBuf, int dstBufLen)
 {
+	if (_isTTOrFalcon()) { return false; } // set by the machine type, don't change the ST preference
 	const char* cpuTypeNames[] = { "68000", "68010", "68020", "68EC030FPU", "68040" };
 	const int numCPUTypeNames = sizeof(cpuTypeNames)/sizeof(char*);
 	if (ConfigureParams.System.nCpuLevel >= 0 && ConfigureParams.System.nCpuLevel < numCPUTypeNames)
@@ -1341,6 +1407,7 @@ void _optionSetCPUType(const OptionSetting *setting, const char *val, EmuCommand
 
 bool _optionValCPUFreq(const OptionSetting *setting, char *dstBuf, int dstBufLen)
 {
+	if (_isTTOrFalcon()) { return false; } // set by the machine type, don't change the ST preference
 	snprintf(dstBuf, dstBufLen, "%d", ConfigureParams.System.nCpuFreq);
 	return true;
 }
@@ -1915,6 +1982,9 @@ static const OptionSetting s_OptionsMap[] =
     { "pref_system_tos_emutos", _optionTOSEmuTOS, _optionValTOSEmuTOS },
 	{ "pref_system_tos", 0, _optionValTOSST },
 	{ "pref_system_tos_ste", 0, _optionValTOSSTE },
+	{ "pref_system_tos_tt", 0, _optionValTOSTT },
+	{ "pref_system_tos_falcon", 0, _optionValTOSFalcon },
+	{ "pref_system_cycleexactcpu", _optionSetCycleExactCPU, _optionValCycleExactCPU },
 	{ "pref_display_bilinearfilter", _optionSetBilinearFilter, 0 },
 	{ "pref_display_fullscreen", _optionSetFullScreenStretch, 0 },
 	{ "pref_display_keepscreenawake", 0, 0 },
@@ -2040,6 +2110,8 @@ void EmuCommandSetOptions_Run(EmuCommand *command)
 		}
 	}
 
+	_applyMachineHardware();
+
 	// non touch settings
 	{
 		bool useTouchScreen = true;
@@ -2100,10 +2172,14 @@ void EmuCommandSetOptions_Run(EmuCommand *command)
 			{
 				Change_CopyChangedParamsToConfiguration(&current, &ConfigureParams, bForceReset);
 			}
-//			else
-//			{
-//				ConfigureParams = current;
-//			}
+			else
+			{
+				// the machine must not change without the reset
+				ConfigureParams.System = current.System;
+				ConfigureParams.Memory = current.Memory;
+				ConfigureParams.Rom = current.Rom;
+				ConfigureParams.Hataroid.useEmuTOS = current.Hataroid.useEmuTOS;
+			}
 		}
 	}
 
@@ -3566,7 +3642,8 @@ extern "C" char* hataroid_LoadEmuTOS(int machineType, long* fileSize)
 {
     (*fileSize) = 0;
 
-    if (machineType == MACHINE_STE)
+    // the 256k version also supports the TT and the Falcon
+    if (machineType != MACHINE_ST)
     {
         if (_emuTOSRomSTE != 0 && _emuTOSRomSTELen > 0)
         {

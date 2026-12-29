@@ -24,7 +24,7 @@ const char Paths_fileid[] = "Hatari paths.c : " __DATE__ " " __TIME__;
 #if defined(__MACOSX__)
 	#define HATARI_HOME_DIR "Library/Application Support/Hatari"
 #elif defined (ANDROID)
-	#define HATARI_HOME_DIR "STDroid"
+	#define HATARI_HOME_DIR "STDroidFalcon"
 #else
 	#define HATARI_HOME_DIR ".hatari"
 #endif

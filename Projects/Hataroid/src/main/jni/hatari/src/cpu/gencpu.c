@@ -5511,7 +5511,7 @@ static void generate_includes (FILE * f, int id)
 //	fprintf (f, "#include \"options.h\"\n");
         fprintf (f, "#include \"hatari-glue.h\"\n");
         fprintf (f, "#include \"maccess.h\"\n");
-	fprintf (f, "#include \"memory.h\"\n");
+	fprintf (f, "#include \"cpuMemory.h\"\n");
 	fprintf (f, "#include \"custom.h\"\n");
 //	fprintf (f, "#include \"events.h\"\n");
 	fprintf (f, "#include \"newcpu.h\"\n");

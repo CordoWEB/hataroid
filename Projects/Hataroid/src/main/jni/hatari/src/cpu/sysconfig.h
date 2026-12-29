@@ -28,7 +28,7 @@
 //#define JIT /* JIT compiler support */
 #define NATMEM_OFFSET natmem_offset
 #define USE_NORMAL_CALLING_CONVENTION 0
-#define USE_X86_FPUCW 1
+#define USE_X86_FPUCW 0
 #define WINDDK /* Windows DDK available, keyboard leds and harddrive support */
 #define CATWEASEL /* Catweasel MK2/3 support */
 #define AHI /* AHI sound emulation */
@@ -113,7 +113,7 @@
 #include <crtdbg.h>
 #endif
 
-#ifdef WIN64
+#if defined(WIN64) || defined(__LP64__)
 #undef X86_MSVC_ASSEMBLY_MEMACCESS
 #undef X86_MSVC_ASSEMBLY
 #undef JIT

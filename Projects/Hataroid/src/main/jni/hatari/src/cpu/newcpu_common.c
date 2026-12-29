@@ -9,7 +9,7 @@
 #include "hatari-glue.h"
 
 #include "options_cpu.h"
-#include "memory.h"
+#include "cpuMemory.h"
 #include "newcpu.h"
 #include "cpummu.h"
 #include "cpummu030.h"

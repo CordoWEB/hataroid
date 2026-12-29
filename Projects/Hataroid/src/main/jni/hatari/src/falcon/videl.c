@@ -165,6 +165,14 @@ void VIDEL_MemorySnapShot_Capture(bool bSave)
 	/* Save/Restore details */
 	MemorySnapShot_Store(&videl, sizeof(videl));
 	MemorySnapShot_Store(&vfc_counter, sizeof(vfc_counter));
+
+	if (!bSave)
+	{
+		/* force the host screen to be set again for the restored video mode */
+		videl.save_scrWidth = 0;
+		videl.save_scrHeight = 0;
+		videl.hostColorsSync = false;
+	}
 }
 
 /**
@@ -1186,7 +1194,7 @@ void VIDEL_ConvertScreenNoZoom(int vw, int vh, int vbpp, int nextline)
 	hvram += ((scrwidth-vw_clip)>>1)*HostScreen_getBpp();
 
 	fvram_line = fvram;
-	scrwidth = videl.leftBorderSize + vw + videl.rightBorderSize;
+	scrwidth = videl.leftBorderSize + vw + rightBorderSize;	/* clipped, or this would write past the end of the surface */
 
 	/* render the graphic area */
 	if (vbpp < 16) {
@@ -1656,7 +1664,7 @@ void VIDEL_ConvertScreenZoom(int vw, int vh, int vbpp, int nextline)
 
 						/* Display the Graphical area */
 						for (w=0; w<(vw*coefx); w++)
-							hvram_column[w] = p2cline[videl_zoom.zoomxtable[w - videl.leftBorderSize * coefx]];
+							hvram_column[w] = p2cline[videl_zoom.zoomxtable[w]];
 						hvram_column += vw * coefx;
 
 						/* Display the Right border */
@@ -1881,7 +1889,7 @@ void VIDEL_ConvertScreenZoom(int vw, int vh, int vbpp, int nextline)
 							Uint16 srcword;
 							Uint8 dstbyte;
 							
-							srcword = SDL_SwapBE16(fvram_column[videl_zoom.zoomxtable[w - videl.leftBorderSize * coefx]]);
+							srcword = SDL_SwapBE16(fvram_column[videl_zoom.zoomxtable[w]]);
 
 							dstbyte = ((srcword>>13) & 7) << 5;
 							dstbyte |= ((srcword>>8) & 7) << 2;

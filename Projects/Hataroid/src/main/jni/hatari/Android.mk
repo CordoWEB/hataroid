@@ -13,11 +13,9 @@ LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/falcon
 LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/gui-sdl
 LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hataroid/src
 
-#uae-cpu
-LOCAL_SRC_FILES :=	src/uae-cpu/cpudefs.c src/uae-cpu/cpuemu.c src/uae-cpu/cpustbl.c \
-					src/uae-cpu/fpp.c src/uae-cpu/hatari-glue.c src/uae-cpu/cpuMemory.c \
-					src/uae-cpu/newcpu.c src/uae-cpu/readcpu.c
-LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/uae-cpu
+#cpu: WinUAE core, needed for TT and Falcon (built in its own module below)
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/cpu
+LOCAL_SRC_FILES :=
 
 #cpu
 #LOCAL_SRC_FILES := src/Cyclone/Cyclone.s
@@ -63,6 +61,26 @@ LOCAL_SRC_FILES +=	src/acia.c src/audio.c src/avi_record.c src/bios.c src/blitte
 #					src/dialog.c
 
 LOCAL_CFLAGS		+= $(MY_LOCAL_CFLAGS)
+LOCAL_ARM_MODE		:= $(MY_LOCAL_ARM_MODE)
+
+include $(BUILD_STATIC_LIBRARY)
+
+# WinUAE CPU core. No -ffast-math here: the 68881/68882 emulation needs NaN and infinity
+include $(CLEAR_VARS)
+
+LOCAL_MODULE    := libuaecpu
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/SDL/include
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/cmake
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/includes
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/debug
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/falcon
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/cpu
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hataroid/src
+LOCAL_SRC_FILES := $(addprefix src/cpu/,cpudefs.c cpustbl.c cpuemu_0.c cpuemu_11.c cpuemu_13.c \
+					cpuemu_20.c cpuemu_21.c cpuemu_22.c cpuemu_23.c cpuemu_24.c cpuemu_31.c \
+					cpuemu_32.c cpuemu_33.c cpuemu_40.c cpummu.c cpummu030.c custom.c debug.c \
+					events.c hatari-glue.c cpuMemory.c newcpu_common.c readcpu.c fpp.c newcpu.c)
+LOCAL_CFLAGS		+= -O3
 LOCAL_ARM_MODE		:= $(MY_LOCAL_ARM_MODE)
 
 include $(BUILD_STATIC_LIBRARY)

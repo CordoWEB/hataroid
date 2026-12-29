@@ -64,6 +64,8 @@ public class Settings extends PreferenceActivity implements OnSharedPreferenceCh
 
 	private static final int FILEACTIVITYRESULT_STTOSIMAGE				= 1;
 	private static final int FILEACTIVITYRESULT_STETOSIMAGE				= 2;
+	private static final int FILEACTIVITYRESULT_TTTOSIMAGE				= 101;
+	private static final int FILEACTIVITYRESULT_FALCONTOSIMAGE			= 102;
 	private static final int FILEACTIVITYRESULT_ACSI_IMAGE				= 3;
 	private static final int FILEACTIVITYRESULT_IDEMASTER_IMAGE			= 4;
 	private static final int FILEACTIVITYRESULT_IDESLAVE_IMAGE			= 5;
@@ -78,6 +80,8 @@ public class Settings extends PreferenceActivity implements OnSharedPreferenceCh
 
 	public static final String kPrefName_ST_TosImage					= "pref_system_tos";
 	public static final String kPrefName_STE_TosImage					= "pref_system_tos_ste";
+	public static final String kPrefName_TT_TosImage					= "pref_system_tos_tt";
+	public static final String kPrefName_Falcon_TosImage				= "pref_system_tos_falcon";
 
 	public static final String kPrefName_ACSI_Image						= "pref_storage_harddisks_acsiimage";
 	public static final String kPrefName_IDEMaster_Image				= "pref_storage_harddisks_idemasterimage";
@@ -196,6 +200,8 @@ public class Settings extends PreferenceActivity implements OnSharedPreferenceCh
 			// add rom file chooser hooks
 			linkFileSelector(appContext.getString(R.string.select_sttosimage), kPrefName_ST_TosImage, LastTOSDirItemPrefixKey, FILEACTIVITYRESULT_STTOSIMAGE, false, false, false, null);
 			linkFileSelector(appContext.getString(R.string.select_stetosimage), kPrefName_STE_TosImage, LastTOSDirItemPrefixKey, FILEACTIVITYRESULT_STETOSIMAGE, false, false, false, null);
+			linkFileSelector(appContext.getString(R.string.select_tttosimage), kPrefName_TT_TosImage, LastTOSDirItemPrefixKey, FILEACTIVITYRESULT_TTTOSIMAGE, false, false, false, null);
+			linkFileSelector(appContext.getString(R.string.select_falcontosimage), kPrefName_Falcon_TosImage, LastTOSDirItemPrefixKey, FILEACTIVITYRESULT_FALCONTOSIMAGE, false, false, false, null);
 		}
 		else if (action.equals("com.RetroSoft.Hataroid.action.prefdisplay"))
 		{
@@ -386,6 +392,8 @@ public class Settings extends PreferenceActivity implements OnSharedPreferenceCh
 		{
 			case FILEACTIVITYRESULT_STTOSIMAGE:			key = kPrefName_ST_TosImage; break;
 			case FILEACTIVITYRESULT_STETOSIMAGE:		key = kPrefName_STE_TosImage; break;
+			case FILEACTIVITYRESULT_TTTOSIMAGE:			key = kPrefName_TT_TosImage; break;
+			case FILEACTIVITYRESULT_FALCONTOSIMAGE:		key = kPrefName_Falcon_TosImage; break;
 			case FILEACTIVITYRESULT_ACSI_IMAGE:			key = kPrefName_ACSI_Image; break;
 			case FILEACTIVITYRESULT_IDEMASTER_IMAGE:	key = kPrefName_IDEMaster_Image; break;
 			case FILEACTIVITYRESULT_IDESLAVE_IMAGE:		key = kPrefName_IDESlave_Image; break;

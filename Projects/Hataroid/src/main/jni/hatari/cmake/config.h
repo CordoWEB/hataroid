@@ -85,16 +85,16 @@
 /* Define to 1 if you have the 'd_type' member in the 'dirent' struct */
 #define HAVE_DIRENT_D_TYPE 1
 
-#define ANDROID_USER_APP_DIR	"/sdcard/ST"
+#define ANDROID_USER_APP_DIR	"/sdcard/ST_Falcon"
 
 /* Relative path from bindir to datadir */
 #define BIN2DATADIR ANDROID_USER_APP_DIR"/data"
 
 /* Define to 1 to enable DSP 56k emulation for Falcon mode */
-#define ENABLE_DSP_EMU 0
+#define ENABLE_DSP_EMU 1
 
 /* Define to 1 to enable WINUAE cpu  */
-#define ENABLE_WINUAE_CPU 0
+#define ENABLE_WINUAE_CPU 1
 
 /* Define to 1 to use less memory - at the expense of emulation speed */
 #define ENABLE_SMALL_MEM 0
