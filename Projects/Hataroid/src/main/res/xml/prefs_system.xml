@@ -61,6 +61,12 @@
 			android:key="pref_system_tos_falcon"
 			android:title="@string/tosimage_falcon"
 			android:defaultValue="/sdcard/hataroid/tos_falcon.img" />
+		<ListPreference android:key="pref_system_tos4_language"
+						android:persistent="true"
+						android:dialogTitle="@string/tos4language" android:title="@string/tos4language"
+						android:entries="@array/pref_system_tos4_language_entries"
+						android:entryValues="@array/pref_system_tos4_language_values"
+						android:defaultValue="-1"/>
 	</PreferenceCategory>
 	<PreferenceCategory
 		android:title="@string/pref_system_tweaks_category"

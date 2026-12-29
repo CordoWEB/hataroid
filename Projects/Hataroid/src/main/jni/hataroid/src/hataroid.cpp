@@ -44,6 +44,7 @@ extern "C"
 	#include <fdc_compat.h>
 	#include <main.h>
 	#include <video.h>
+	#include "../../hatari/src/falcon/nvram.h"
 
 	JNIEXPORT void JNICALL Java_com_RetroSoft_Hataroid_HataroidNativeLib_libExit(JNIEnv * env, jobject obj);
 
@@ -1034,6 +1035,15 @@ static void _applyMachineHardware()
 	}
 }
 
+void _optionSetNvramLanguage(const OptionSetting *setting, const char *val, EmuCommandSetOptions_Data *data)
+{
+	ConfigureParams.Hataroid.nvramLanguage = atoi(val);
+}
+void _optionSetNvramFolder(const OptionSetting *setting, const char *val, EmuCommandSetOptions_Data *data)
+{
+	NvRam_SetFolder(val);
+}
+
 bool _optionValCycleExactCPU(const OptionSetting *setting, char *dstBuf, int dstBufLen)
 {
 	strncpy(dstBuf, ConfigureParams.System.bCycleExactCpu?"true":"false", dstBufLen);
@@ -1984,6 +1994,8 @@ static const OptionSetting s_OptionsMap[] =
 	{ "pref_system_tos_ste", 0, _optionValTOSSTE },
 	{ "pref_system_tos_tt", 0, _optionValTOSTT },
 	{ "pref_system_tos_falcon", 0, _optionValTOSFalcon },
+	{ "pref_system_tos4_language", _optionSetNvramLanguage, 0 },
+	{ "dyn_nvram_folder", _optionSetNvramFolder, 0 },
 	{ "pref_system_cycleexactcpu", _optionSetCycleExactCPU, _optionValCycleExactCPU },
 	{ "pref_display_bilinearfilter", _optionSetBilinearFilter, 0 },
 	{ "pref_display_fullscreen", _optionSetFullScreenStretch, 0 },

@@ -720,6 +720,8 @@ void Configuration_SetDefault(void)
         ConfigureParams.Hataroid.useEmuTOS = false;
 
         ConfigureParams.Hataroid.legacyFloppy = false;
+
+		ConfigureParams.Hataroid.nvramLanguage = -1;
 	}
 
 	// Hataroid Midi extra

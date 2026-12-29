@@ -25,6 +25,24 @@
 			<item >TT</item>
 			<item >Falcon</item>
 		</string-array>
+		<string-array name="pref_system_tos4_language_entries">
+			<item >Set by the Atari (NVRAM)</item>
+			<item >English (US)</item>
+			<item >English (UK)</item>
+			<item >Français</item>
+			<item >Deutsch</item>
+			<item >Español</item>
+			<item >Italiano</item>
+		</string-array>
+		<string-array name="pref_system_tos4_language_values">
+			<item >-1</item>
+			<item >0</item>
+			<item >3</item>
+			<item >2</item>
+			<item >1</item>
+			<item >4</item>
+			<item >5</item>
+		</string-array>
 		<string-array name="pref_system_cpuclock_entries">
 			<item >8 Mhz</item>
 			<item >16 Mhz</item>

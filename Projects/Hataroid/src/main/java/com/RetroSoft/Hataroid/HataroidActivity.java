@@ -1489,6 +1489,9 @@ public class HataroidActivity extends Activity implements IGameDBScanner
     	Map<String,?> allPrefs = prefs.getAll();
     	
     	ShortcutMap.getSelectedOptionFromPrefs(prefs, allPrefs, dynOptions, (_input!=null)?_input.getLocaleID():Input.kLocale_EN);
+
+    	// TT/Falcon NVRAM file
+    	dynOptions.put("dyn_nvram_folder", getFilesDir().getAbsolutePath());
     	
     	return dynOptions;
 	}

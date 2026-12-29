@@ -42,6 +42,8 @@
 extern void NvRam_Reset(void);
 extern void NvRam_Init(void);
 extern void NvRam_UnInit(void);
+extern void NvRam_SetFolder(const char *folder);
+extern void NvRam_SaveIfChanged(void);
 extern void NvRam_Select_ReadByte(void);
 extern void NvRam_Select_WriteByte(void);
 extern void NvRam_Data_ReadByte(void);

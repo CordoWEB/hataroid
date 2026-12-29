@@ -314,6 +314,8 @@ void Main_WaitOnVbl(void)
 	Sint64 FrameDuration_micro;
 	Sint64 nDelay;
 
+	NvRam_SaveIfChanged();
+
 	nVBLCount++;
 #if ENABLE_WINUAE_CPU
 	/* Leave the CPU loop so that the frame can be displayed, unless it is skipped */

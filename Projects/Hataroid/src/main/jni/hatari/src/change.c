@@ -86,6 +86,11 @@ bool Change_DoNeedReset(CNF_PARAMS *current, CNF_PARAMS *changed)
     if (changed->Hataroid.useEmuTOS != current->Hataroid.useEmuTOS)
         return true;
 
+	/* Did change TOS 4 language? (stored in the NVRAM on reset) */
+	if (changed->Hataroid.nvramLanguage != current->Hataroid.nvramLanguage
+	    && changed->System.nMachineType == MACHINE_FALCON)
+		return true;
+
 	/* Did change ACSI hard disk image? */
 	for (i = 0; i < MAX_ACSI_DEVS; i++)
 	{

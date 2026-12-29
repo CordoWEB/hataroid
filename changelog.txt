@@ -1,3 +1,7 @@
+1.901 Falcon (experimental)
+- Setting for the language and keyboard of the Falcon TOS 4
+- The TT/Falcon NVRAM is now saved
+
 1.900 Falcon (experimental)
 - TT and Falcon emulation, in a separate app that can be installed next to the ST/STE one
 - WinUAE CPU core (68030, 68882 FPU) and DSP 56001 emulation enabled

@@ -54,6 +54,8 @@ static Uint8 nvram[64] = { 48,255,21,255,23,255,1,25,3,33,42,14,112,128,
 
 static Uint8 nvram_index;
 static char nvram_filename[FILENAME_MAX];
+static char nvram_folder[FILENAME_MAX] = "";	/* Hataroid: private folder of the app, always writable */
+static bool nvram_changed = false;
 
 
 /*-----------------------------------------------------------------------*/
@@ -136,6 +138,79 @@ static void NvRam_SetChecksum(void)
 
 /*-----------------------------------------------------------------------*/
 /**
+ * Hataroid: set the folder where the NVRAM file is stored
+ */
+void NvRam_SetFolder(const char *folder)
+{
+	snprintf(nvram_folder, sizeof(nvram_folder), "%s", folder);
+}
+
+/**
+ * Hataroid: the app can be killed at any time, so the file is saved
+ * shortly after the emulated software changed the NVRAM (called on VBL)
+ */
+void NvRam_SaveIfChanged(void)
+{
+	static int nWait = 0;
+
+	if (!nvram_changed)
+	{
+		nWait = 0;
+		return;
+	}
+	if (++nWait < 25)
+		return;
+	nWait = 0;
+	nvram_changed = false;
+	if (nvram_filename[0])
+		NvRam_Save();
+}
+
+/**
+ * Hataroid: make the NVRAM match the selected language and monitor
+ */
+static void NvRam_ApplySettings(void)
+{
+	Uint8 old[64];
+	int language = ConfigureParams.Hataroid.nvramLanguage;
+
+	memcpy(old, nvram, sizeof(old));
+
+	if (language >= 0)
+	{
+		nvram[NVRAM_LANGUAGE] = language;
+		nvram[NVRAM_KEYBOARDLAYOUT] = language;
+	}
+
+	if (ConfigureParams.System.nMachineType == MACHINE_FALCON && !bUseVDIRes)
+	{
+		/* invalid color depth: go back to 640 pixels, 16 colors */
+		if ((nvram[NVRAM_VMODE2] & 7) > 4)
+		{
+			nvram[NVRAM_VMODE1] = 0x01;
+			nvram[NVRAM_VMODE2] = 0x2a;
+		}
+		if (ConfigureParams.Screen.nMonitorType == MONITOR_TYPE_VGA && !(nvram[NVRAM_VMODE2] & 0x10))
+		{
+			nvram[NVRAM_VMODE1] &= ~0x01;
+			nvram[NVRAM_VMODE2] = (nvram[NVRAM_VMODE2] | 0x10) & ~0x20;
+		}
+		else if (ConfigureParams.Screen.nMonitorType != MONITOR_TYPE_VGA && (nvram[NVRAM_VMODE2] & 0x10))
+		{
+			nvram[NVRAM_VMODE1] |= 0x01;
+			nvram[NVRAM_VMODE2] = (nvram[NVRAM_VMODE2] & ~0x10) | 0x20;
+		}
+	}
+
+	if (memcmp(old, nvram, sizeof(old)) != 0)
+	{
+		NvRam_SetChecksum();
+		nvram_changed = true;
+	}
+}
+
+/*-----------------------------------------------------------------------*/
+/**
  * NvRam_Reset: Called during init and reset, used for resetting the
  * emulated chip.
  */
@@ -185,6 +260,7 @@ void NvRam_Reset(void)
 		}
 		NvRam_SetChecksum();
 	}
+	NvRam_ApplySettings();
 	nvram_index = 0;
 }
 
@@ -198,7 +274,7 @@ void NvRam_Init(void)
 	const char *psHomeDir;
 
 	// set up the nvram filename
-	psHomeDir = Paths_GetHatariHome();
+	psHomeDir = nvram_folder[0] ? nvram_folder : Paths_GetHatariHome();
 	if (strlen(psHomeDir)+sizeof(sBaseName)+1 < sizeof(nvram_filename))
 		sprintf(nvram_filename, "%s%c%s", psHomeDir, PATHSEP, sBaseName);
 	else
@@ -322,5 +398,7 @@ void NvRam_Data_WriteByte(void)
 {
 	Uint8 value = IoMem_ReadByte(0xff8963);
 	LOG_TRACE(TRACE_NVRAM, "NVRAM: write data at %d = %d ($%02x)\n", nvram_index, value, value);
+	if (nvram_index >= NVRAM_START && nvram[nvram_index] != value)
+		nvram_changed = true;
 	nvram[nvram_index] = value;
 }

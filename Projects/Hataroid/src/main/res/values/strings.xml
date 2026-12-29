@@ -111,6 +111,7 @@
     <string name="tosimage_tt">TOS image (TT)</string>
 	<string name="select_tttosimage">SELECT TT TOS ROM</string>
 	<string name="select_falcontosimage">SELECT FALCON TOS ROM</string>
+	<string name="tos4language">Language and keyboard (Falcon TOS 4)</string>
 	<string name="cycleexactcpu">Cycle exact CPU</string>
 	<string name="cycleexactcpu_summary">More accurate 68000/68030 timings and caches, but slower</string>
 	<string name="emutos">Use built-in Emu-TOS</string>

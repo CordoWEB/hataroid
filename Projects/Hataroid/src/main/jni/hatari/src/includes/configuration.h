@@ -374,6 +374,8 @@ typedef struct
 
 	bool legacyFloppy;
 
+	int nvramLanguage;	/* TT/Falcon language and keyboard, -1 = keep what is in the NVRAM */
+
 	char saveDispName[FILENAME_MAX];
 
 } CNF_HATAROID;
