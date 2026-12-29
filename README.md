@@ -69,6 +69,7 @@ Avec Android Studio, ouvrez le dossier `Projects`. L'APK arrive dans `Projects/H
 
 - **Hataroid** : squalldc, [dépôt d'origine](https://github.com/squalldc/hataroid)
 - **Hatari** : Thomas Huth et les contributeurs du projet
+- **Publication et tests** : Christophe (CordoWEB)
 - **Autres composants** : UAE/WinUAE, SDL, FluidSynth, GLib, EmuTOS, USB-MIDI-Driver de Kaoru Shoji. La liste complète est dans la page « About » de l'application ([`help.html`](Projects/Hataroid/src/main/assets/text/help.html)).
 
 Le projet est distribué sous licence **GNU GPL version 2** ([`gpl.txt`](gpl.txt)). Certains composants ont leur propre licence, indiquée dans leurs fichiers.
