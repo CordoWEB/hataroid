@@ -5,19 +5,19 @@ include $(CLEAR_VARS)
 
 LOCAL_MODULE    := libhataroid
 
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/SDL/include
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/cmake
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/gui-android
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/includes
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/include
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/include
-#LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/mt32emu/src
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/SDL/include
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/cmake
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/gui-android
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/includes
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/include
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/include
+#LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/mt32emu/src
 
-#LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/android-ndk-profiler/src
+#LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/android-ndk-profiler/src
 
 LOCAL_SRC_FILES := src/hataroid.cpp src/nativeRenderer_ogles2.cpp src/uncompressGZ.cpp
-LOCAL_SRC_FILES += src/virtKBDefs.c src/VirtKB.cpp src/ShortcutMap.cpp src/virtJoy.cpp
-LOCAL_SRC_FILES += src/virtKBTex.c src/virtKBTexDE.c src/virtKBTexFR.c
+LOCAL_SRC_FILES += src/VirtKBDefs.c src/VirtKB.cpp src/ShortcutMap.cpp src/VirtJoy.cpp
+LOCAL_SRC_FILES += src/VirtKBTex.c src/VirtKBTexDE.c src/VirtKBTexFR.c
 LOCAL_SRC_FILES += src/RTShader.cpp src/Debug.cpp
 LOCAL_SRC_FILES += src/midi/fsmidi.c
 LOCAL_SRC_FILES += src/FloppySnd.c

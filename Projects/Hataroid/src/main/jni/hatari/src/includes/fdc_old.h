@@ -20,6 +20,8 @@ extern void	FDC_InterruptHandler_Update_Old ( void );
 
 extern void	FDC_Drive_Set_BusyLed_Old ( Uint8 SR );
 extern int	FDC_Get_Statusbar_Text_Old ( char *text, size_t maxlen );
+extern int	FDC_Get_CurTrack_Old ( void );
+extern bool	FDC_Get_HasActiveCommands_Old ( void );
 extern void	FDC_Drive_Set_Enable_Old ( int Drive , bool value );
 extern void	FDC_Drive_Set_NumberOfHeads_Old ( int Drive , int NbrHeads );
 extern void	FDC_InsertFloppy_Old ( int Drive );

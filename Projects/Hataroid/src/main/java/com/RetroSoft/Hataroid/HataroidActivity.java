@@ -33,8 +33,6 @@ import android.media.AudioTrack;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
 import android.util.Log;
 import android.view.Display;
 import android.view.KeyEvent;
@@ -2292,7 +2290,7 @@ public class HataroidActivity extends Activity implements IGameDBScanner
 	{
 		if (Build.VERSION.SDK_INT >= 23)
 		{
-			if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
+			if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
 			{
 				// Permission is not granted
 				if (!_requestingPermissions)
@@ -2305,7 +2303,7 @@ public class HataroidActivity extends Activity implements IGameDBScanner
 					{
 						_requestingPermissions = true;
 						// No explanation needed; request the permission
-						ActivityCompat.requestPermissions(this,
+						requestPermissions(
 								new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
 								APP_PERMISSIONS_REQUEST_WRITE_STORAGE);
 					}

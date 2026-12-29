@@ -3,3 +3,6 @@
 /Projects/build/
 /Projects/Hataroid/build/
 /Projects/MIDIDriver/build/
+/Projects/.gradle/
+/Projects/local.properties
+/Projects/Hataroid/.cxx/

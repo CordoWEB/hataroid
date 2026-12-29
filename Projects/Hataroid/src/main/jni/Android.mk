@@ -1,16 +1,13 @@
-MY_DEBUG := false
-MY_APP_MANIFEST := $(strip $(wildcard $(APP_PROJECT_PATH)/AndroidManifest.xml))
-ifdef MY_APP_MANIFEST
-	MY_DEBUG := $(shell $(HOST_AWK) -f $(BUILD_AWK)/extract-debuggable.awk $(APP_MANIFEST))
-endif
+# Absolute path of this jni folder, used by the sub-makefiles
+HATAROID_JNI_ROOT	:= $(call my-dir)
 
-ifeq ($(MY_DEBUG),false)
-	MY_LOCAL_CFLAGS		:= -ffast-math -O3 -funroll-loops
-endif
+# Always optimise, even in debug builds: the emulator is too slow otherwise
+MY_LOCAL_CFLAGS		:= -ffast-math -O3 -funroll-loops
 
 ifeq ($(TARGET_ARCH),arm)
 	MY_LOCAL_ARM_MODE	:= arm
 	MY_LOCAL_CFLAGS		+= -marm
 endif
 
-include $(call all-subdir-makefiles)
+# android-ndk-profiler is left out on purpose: it is ARM 32-bit assembly only
+include $(foreach m,SDL fluidsynth glib hatari hataroid,$(HATAROID_JNI_ROOT)/$(m)/Android.mk)

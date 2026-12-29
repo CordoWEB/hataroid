@@ -4,19 +4,19 @@ LOCAL_PATH:= $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE    := libfluidsynth
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/include
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/synth
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/utils
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/synth
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/sfloader
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/rvoice
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/midi
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/bindings
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/fluidsynth/src/drivers
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/glib
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/glib/glib
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/include
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/synth
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/utils
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/synth
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/sfloader
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/rvoice
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/midi
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/bindings
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/fluidsynth/src/drivers
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/glib
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/glib/glib
 
 #main
 LOCAL_SRC_FILES := src/utils/fluid_conv.c \

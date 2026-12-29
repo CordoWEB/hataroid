@@ -32,6 +32,8 @@
 #include "SDL_android-ogles2events_c.h"
 #include "SDL_android-ogles2mouse_c.h"
 
+extern void Debug_Printf(const char *a_pszformat, ...);
+
 #define ANDROID_OGLES2_DRIVER_NAME "android-ogles2"
 
 #if defined(__ARM_ARCH_5__)

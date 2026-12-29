@@ -5,6 +5,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <time.h>
 
 #include <sys/types.h>
@@ -12,7 +13,7 @@
 
 #include <SDL.h>
 #include <math.h>
-//#include <unistd.h>
+#include <unistd.h>
 
 #include "hataroid.h"
 #include "nativeRenderer_ogles2.h"
@@ -244,14 +245,6 @@ static void _deinitPerfMon()
 
 //---------------
 
-#ifdef __clang__
-	clang generates slower code atm
-#else
-#ifdef __GNUC__
-	//gcc
-#endif
-#endif
-
 
 void Debug_Printf(const char *a_pszformat, ...)
 {
@@ -264,15 +257,6 @@ void Debug_Printf(const char *a_pszformat, ...)
 void Debug_VPrintf(const char *a_pszformat, va_list args)
 {
 	__android_log_vprint(ANDROID_LOG_INFO, LOG_TAG, a_pszformat, args);
-}
-
-void usleep(int usecs)
-{
-	struct timespec	ts;
-
-	ts.tv_sec = usecs / 1000000;
-	ts.tv_nsec = (usecs % 1000000) * 1000; // micro sec -> nano sec
-	nanosleep(&ts, &ts);
 }
 
 float dbgGetAudioBufQueuedPercent(JNIEnv *curEnv)
@@ -2241,7 +2225,7 @@ void EmuCommandEjectFloppy_Run(EmuCommand *command)
 	Debug_Printf("----> Eject Floppy");
 	Main_PauseEmulation(false);
 
-	int floppyID = (int)command->data;
+	int floppyID = (int)(intptr_t)command->data;
 
 	Floppy_SetDiskFileNameNone(floppyID);
 	ConfigureParams.DiskImage.szDiskZipPath[floppyID][0] = '\0';
@@ -2255,7 +2239,7 @@ void EmuCommandEjectFloppy_Run(EmuCommand *command)
 JNIEXPORT void JNICALL Java_com_RetroSoft_Hataroid_HataroidNativeLib_emulatorEjectFloppy(JNIEnv * env, jobject obj, jint floppy)
 {
 	Debug_Printf("----> Eject Floppy Command");
-	if (emuInited) { addEmuCommand(EmuCommandEjectFloppy_Run, NULL, (void*)((int)floppy)); }
+	if (emuInited) { addEmuCommand(EmuCommandEjectFloppy_Run, NULL, (void*)(intptr_t)floppy); }
 }
 
 struct EmuCommandInsertFloppy_Data

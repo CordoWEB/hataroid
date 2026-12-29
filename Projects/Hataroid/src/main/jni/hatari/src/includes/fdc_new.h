@@ -21,6 +21,8 @@ extern void	FDC_InterruptHandler_Update_New ( void );
 
 extern void	FDC_Drive_Set_BusyLed_New ( Uint8 SR );
 extern int	FDC_Get_Statusbar_Text_New ( char *text, size_t maxlen );
+extern int	FDC_Get_CurTrack_New ( void );
+extern bool	FDC_Get_HasActiveCommands_New ( void );
 extern void	FDC_Drive_Set_Enable_New ( int Drive , bool value );
 extern void	FDC_Drive_Set_NumberOfHeads_New ( int Drive , int NbrHeads );
 extern void	FDC_InsertFloppy_New ( int Drive );

@@ -28,6 +28,8 @@
 #include "SDL_audiomem.h"
 #include "SDL_sysaudio.h"
 
+extern void Debug_Printf(const char *a_pszformat, ...);
+
 #ifdef __OS2__
 /* We'll need the DosSetPriority() API! */
 #define INCL_DOSPROCESS

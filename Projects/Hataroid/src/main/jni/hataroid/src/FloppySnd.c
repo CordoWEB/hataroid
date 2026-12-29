@@ -7,6 +7,7 @@
 
 #include <sound.h>
 #include <statusbar.h>
+#include <fdc.h>
 
 #include "hataroid.h"
 #include "FloppySnd.h"

@@ -286,7 +286,7 @@ public final class MidiDeviceConnectionWatcher {
 						isGranting = true;
 						grantingDevice = deviceGrantQueue.remove();
 						
-						PendingIntent permissionIntent = PendingIntent.getBroadcast(context, 0, new Intent(UsbMidiGrantedReceiver.USB_PERMISSION_GRANTED_ACTION), 0);
+						PendingIntent permissionIntent = PendingIntent.getBroadcast(context, 0, new Intent(UsbMidiGrantedReceiver.USB_PERMISSION_GRANTED_ACTION), (android.os.Build.VERSION.SDK_INT >= 31) ? 0x02000000 /* FLAG_MUTABLE */ : 0);
 						context.registerReceiver(new UsbMidiGrantedReceiver(grantingDevice, deviceAttachedListener), new IntentFilter(UsbMidiGrantedReceiver.USB_PERMISSION_GRANTED_ACTION));
 						usbManager.requestPermission(grantingDevice, permissionIntent);
 					}

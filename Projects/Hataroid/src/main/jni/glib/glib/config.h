@@ -3,7 +3,11 @@
 
 #define SIZEOF_CHAR 1
 #define SIZEOF_INT 4
+#if defined(__LP64__)
+#define SIZEOF_LONG 8
+#else
 #define SIZEOF_LONG 4
+#endif
 #define SIZEOF_LONG_LONG 8
 #define SIZEOF_SHORT 2
 #define SIZEOF_FLOAT 4

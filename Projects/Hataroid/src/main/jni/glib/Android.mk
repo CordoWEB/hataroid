@@ -4,8 +4,8 @@ LOCAL_PATH:= $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE    := libglib
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/glib
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/glib/glib
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/glib
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/glib/glib
 
 #glib
 LOCAL_SRC_FILES := glib/deprecated/gallocator.c \
@@ -36,7 +36,7 @@ LOCAL_SRC_FILES := glib/deprecated/gallocator.c \
 	glib/gthread-posix.c \
 	glib/gtestutils.c
 
-LOCAL_CFLAGS		+= $(MY_LOCAL_CFLAGS) -DGLIB_COMPILATION
+LOCAL_CFLAGS		+= $(MY_LOCAL_CFLAGS) -DGLIB_COMPILATION -DNVALGRIND
 LOCAL_ARM_MODE		:= $(MY_LOCAL_ARM_MODE)
 
 include $(BUILD_STATIC_LIBRARY)

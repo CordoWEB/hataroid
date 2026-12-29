@@ -3,8 +3,8 @@ LOCAL_PATH:= $(call my-dir)
 include $(CLEAR_VARS)
 LOCAL_MODULE		:= libSDL
 
-LOCAL_C_INCLUDES	:= $(APP_PROJECT_PATH)/jni/SDL/include
-LOCAL_C_INCLUDES	+= $(APP_PROJECT_PATH)/jni/hataroid/src
+LOCAL_C_INCLUDES	:= $(HATAROID_JNI_ROOT)/SDL/include
+LOCAL_C_INCLUDES	+= $(HATAROID_JNI_ROOT)/hataroid/src
 
 #--- audio
 LOCAL_SRC_FILES		+= src/audio/SDL_audio.c src/audio/SDL_audiocvt.c src/audio/SDL_audiodev.c src/audio/SDL_wave.c

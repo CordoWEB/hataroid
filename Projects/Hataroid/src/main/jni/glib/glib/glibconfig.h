@@ -46,7 +46,10 @@ typedef unsigned int guint32;
 #define G_GUINT32_FORMAT "u"
 #define G_HAVE_GINT64 1          /* deprecated, always true */
 
-#ifndef _MSC_VER
+#if defined(__LP64__)
+typedef signed long gint64;
+typedef unsigned long guint64;
+#elif !defined(_MSC_VER)
 G_GNUC_EXTENSION typedef signed long long gint64;
 G_GNUC_EXTENSION typedef unsigned long long guint64;
 #else /* _MSC_VER */
@@ -54,22 +57,52 @@ typedef signed __int64 gint64;
 typedef unsigned __int64 guint64;
 #endif /* _MSC_VER */
 
-#ifndef _MSC_VER
+#if defined(__LP64__)
+#define G_GINT64_CONSTANT(val)	(val##L)
+#elif !defined(_MSC_VER)
 #define G_GINT64_CONSTANT(val)	(G_GNUC_EXTENSION (val##LL))
 #else /* _MSC_VER */
 #define G_GINT64_CONSTANT(val)	(val##i64)
 #endif /* _MSC_VER */
-#ifndef _MSC_VER
+#if defined(__LP64__)
+#define G_GUINT64_CONSTANT(val)	(val##UL)
+#elif !defined(_MSC_VER)
 #define G_GUINT64_CONSTANT(val)	(G_GNUC_EXTENSION (val##ULL))
 #else /* _MSC_VER */
 #define G_GUINT64_CONSTANT(val)	(val##Ui64)
 #endif /* _MSC_VER */
 
+#if defined(__LP64__)
+#define G_GINT64_MODIFIER "l"
+#define G_GINT64_FORMAT "li"
+#define G_GUINT64_FORMAT "lu"
+#elif defined(_WIN32)
 #define G_GINT64_MODIFIER "I64"
 #define G_GINT64_FORMAT "I64i"
 #define G_GUINT64_FORMAT "I64u"
+#else
+#define G_GINT64_MODIFIER "ll"
+#define G_GINT64_FORMAT "lli"
+#define G_GUINT64_FORMAT "llu"
+#endif
 
-#if defined(_WIN64) || defined(_M_X64) || defined(_M_AMD64)
+#if defined(__LP64__) /* 64-bit Android / Unix: long and pointers are 8 bytes */
+
+#define GLIB_SIZEOF_VOID_P 8
+#define GLIB_SIZEOF_LONG   8
+#define GLIB_SIZEOF_SIZE_T 8
+
+typedef signed long gssize;
+typedef unsigned long gsize;
+#define G_GSIZE_MODIFIER "l"
+#define G_GSSIZE_FORMAT "li"
+#define G_GSIZE_FORMAT "lu"
+
+#define G_MAXSIZE	G_MAXULONG
+#define G_MINSSIZE	G_MINLONG
+#define G_MAXSSIZE	G_MAXLONG
+
+#elif defined(_WIN64) || defined(_M_X64) || defined(_M_AMD64)
 
 #define GLIB_SIZEOF_VOID_P 8
 #define GLIB_SIZEOF_LONG   4
@@ -112,7 +145,22 @@ typedef gint64 goffset;
 #define G_GOFFSET_CONSTANT(val) G_GINT64_CONSTANT(val)
 
 
-#ifndef _WIN64
+#if defined(__LP64__)
+
+#define GPOINTER_TO_INT(p)	((gint)   (glong) (p))
+#define GPOINTER_TO_UINT(p)	((guint)  (gulong) (p))
+
+#define GINT_TO_POINTER(i)	((gpointer) (glong) (i))
+#define GUINT_TO_POINTER(u)	((gpointer) (gulong) (u))
+
+typedef signed long gintptr;
+typedef unsigned long guintptr;
+
+#define G_GINTPTR_MODIFIER      "l"
+#define G_GINTPTR_FORMAT        "li"
+#define G_GUINTPTR_FORMAT       "lu"
+
+#elif !defined(_WIN64)
 
 #define GPOINTER_TO_INT(p)	((gint)   (p))
 #define GPOINTER_TO_UINT(p)	((guint)  (p))
@@ -224,18 +272,32 @@ typedef unsigned __int64 guintptr;
 #define GUINT64_TO_LE(val)	((guint64) (val))
 #define GINT64_TO_BE(val)	((gint64) GUINT64_SWAP_LE_BE (val))
 #define GUINT64_TO_BE(val)	(GUINT64_SWAP_LE_BE (val))
+#if defined(__LP64__)
+#define GLONG_TO_LE(val)	((glong) GINT64_TO_LE (val))
+#define GULONG_TO_LE(val)	((gulong) GUINT64_TO_LE (val))
+#define GLONG_TO_BE(val)	((glong) GINT64_TO_BE (val))
+#define GULONG_TO_BE(val)	((gulong) GUINT64_TO_BE (val))
+#else
 #define GLONG_TO_LE(val)	((glong) GINT32_TO_LE (val))
 #define GULONG_TO_LE(val)	((gulong) GUINT32_TO_LE (val))
 #define GLONG_TO_BE(val)	((glong) GINT32_TO_BE (val))
 #define GULONG_TO_BE(val)	((gulong) GUINT32_TO_BE (val))
+#endif
 #define GINT_TO_LE(val)		((gint) GINT32_TO_LE (val))
 #define GUINT_TO_LE(val)	((guint) GUINT32_TO_LE (val))
 #define GINT_TO_BE(val)		((gint) GINT32_TO_BE (val))
 #define GUINT_TO_BE(val)	((guint) GUINT32_TO_BE (val))
+#if defined(__LP64__)
+#define GSIZE_TO_LE(val)	((gsize) GUINT64_TO_LE (val))
+#define GSSIZE_TO_LE(val)	((gssize) GINT64_TO_LE (val))
+#define GSIZE_TO_BE(val)	((gsize) GUINT64_TO_BE (val))
+#define GSSIZE_TO_BE(val)	((gssize) GINT64_TO_BE (val))
+#else
 #define GSIZE_TO_LE(val)	((gsize) GUINT32_TO_LE (val))
 #define GSSIZE_TO_LE(val)	((gssize) GINT32_TO_LE (val))
 #define GSIZE_TO_BE(val)	((gsize) GUINT32_TO_BE (val))
 #define GSSIZE_TO_BE(val)	((gssize) GINT32_TO_BE (val))
+#endif
 #define G_BYTE_ORDER G_LITTLE_ENDIAN
 
 #define GLIB_SYSDEF_POLLIN =1
@@ -254,7 +316,11 @@ typedef unsigned __int64 guintptr;
  * but on Windows a GPid is a handle to a process, a kind of pointer,
  * not a process identifier.
  */
+#ifdef _WIN32
 typedef void * GPid;
+#else
+typedef int GPid;
+#endif
 
 #define GLIB_SYSDEF_AF_UNIX 1
 #define GLIB_SYSDEF_AF_INET 2
@@ -272,12 +338,18 @@ typedef void * GPid;
 
 #define ALIGNOF_GUINT32 4
 #define ALIGNOF_GUINT64 8
+#if defined(__LP64__)
+#define ALIGNOF_UNSIGNED_LONG 8
+#else
 #define ALIGNOF_UNSIGNED_LONG 4
+#endif
 
 #define GLIB_INTERFACE_AGE 0
 #define GLIB_BINARY_AGE 0
 
-#define HAVE_PTHREAD_COND_TIMEDWAIT_RELATIVE_NP 1
+/* bionic has no pthread_cond_timedwait_relative_np() on 64-bit ABIs, and no
+ * longer declares it on 32-bit ones. Use CLOCK_MONOTONIC condition variables. */
+#define HAVE_PTHREAD_CONDATTR_SETCLOCK 1
 
 #define HAVE_GOOD_PRINTF 1
 

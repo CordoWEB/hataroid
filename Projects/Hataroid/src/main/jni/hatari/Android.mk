@@ -4,24 +4,24 @@ LOCAL_PATH:= $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE    := libhatari
-#LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/zlib
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/SDL/include
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/cmake
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/includes
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/debug
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/falcon
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/gui-sdl
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hataroid/src
+#LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/zlib
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/SDL/include
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/cmake
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/includes
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/debug
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/falcon
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/gui-sdl
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hataroid/src
 
 #uae-cpu
 LOCAL_SRC_FILES :=	src/uae-cpu/cpudefs.c src/uae-cpu/cpuemu.c src/uae-cpu/cpustbl.c \
 					src/uae-cpu/fpp.c src/uae-cpu/hatari-glue.c src/uae-cpu/cpuMemory.c \
 					src/uae-cpu/newcpu.c src/uae-cpu/readcpu.c
-LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/uae-cpu
+LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/uae-cpu
 
 #cpu
 #LOCAL_SRC_FILES := src/Cyclone/Cyclone.s
-#LOCAL_C_INCLUDES += $(APP_PROJECT_PATH)/jni/hatari/src/Cyclone
+#LOCAL_C_INCLUDES += $(HATAROID_JNI_ROOT)/hatari/src/Cyclone
 
 #debug
 LOCAL_SRC_FILES +=	src/debug/68kDisass.c src/debug/breakcond.c src/debug/debugcpu.c src/debug/debugdsp.c \

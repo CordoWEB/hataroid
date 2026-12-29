@@ -284,15 +284,15 @@ enum
 #define	FDC_TRACK_BYTES_STANDARD		( ( FDC_BITRATE_STANDARD / 8 ) / ( FDC_RPM_STANDARD / 60 ) )	/* 6250 bytes */
 //#define FDC_TRACK_BYTES_STANDARD	6272
 
-#define FDC_TRANSFER_BYTES_US( n )		(  ( n ) * 8 * 1000000.L / FDC_BITRATE_STANDARD )	/* micro sec to read/write 'n' bytes in the WD1772 */
+#define FDC_TRANSFER_BYTES_US( n )		(  ( n ) * 8 * 1000000.0 / FDC_BITRATE_STANDARD )	/* micro sec to read/write 'n' bytes in the WD1772 */
 
 /* Delays are in micro sec */
-#define	FDC_DELAY_MOTOR_ON			( 1000000.L * 6 / ( FDC_RPM_STANDARD / 60 ) )	/* 6 spins to reach correct speed */
-#define	FDC_DELAY_MOTOR_OFF			( 1000000.L * 9 / ( FDC_RPM_STANDARD / 60 ) )	/* Turn off motor 9 spins after the last command */
+#define	FDC_DELAY_MOTOR_ON			( 1000000.0 * 6 / ( FDC_RPM_STANDARD / 60 ) )	/* 6 spins to reach correct speed */
+#define	FDC_DELAY_MOTOR_OFF			( 1000000.0 * 9 / ( FDC_RPM_STANDARD / 60 ) )	/* Turn off motor 9 spins after the last command */
 
 #define	FDC_DELAY_HEAD_LOAD			( 15 * 1000 )	/* Additionnal 15 ms delay to load the head in type II/III */
 
-#define	FDC_DELAY_RNF				( 1000000.L * 5 / ( FDC_RPM_STANDARD / 60 ) )	/* 5 spins to set RNF */
+#define	FDC_DELAY_RNF				( 1000000.0 * 5 / ( FDC_RPM_STANDARD / 60 ) )	/* 5 spins to set RNF */
 
 #define	FDC_DELAY_INDEX_PULSE_LENGTH		1500		/* Index pulse signal remain high during 1.5 ms on each rotation */
 
