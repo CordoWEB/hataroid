@@ -1,3 +1,6 @@
+1.902 Falcon (experimental)
+- About page updated
+
 1.901 Falcon (experimental)
 - Setting for the language and keyboard of the Falcon TOS 4
 - The TT/Falcon NVRAM is now saved
